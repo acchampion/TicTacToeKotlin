@@ -1,21 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
               xmlns:tools="http://schemas.android.com/tools"
-              android:orientation="horizontal"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
               android:layout_width="match_parent"
               android:layout_height="match_parent"
 	tools:ignore="MissingDefaultResource">
 
     <ScrollView
         android:orientation="vertical"
-        android:layout_width="400dp"
-        android:layout_height="match_parent">
+		android:layout_weight="1"
+        android:layout_height="match_parent"
+		android:layout_width="0dp">
 
         <LinearLayout
             android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="8dp"
+            android:layout_margin="16dp"
 			android:layout_marginTop="?attr/actionBarSize">
 
             <TextView
@@ -25,7 +27,7 @@
 				android:id="@+id/login_header"
                 android:text="@string/login"
                 android:layout_marginBottom="8dp"
-                android:textAppearance="@style/TextAppearance.AppCompat.Display1"/>
+                android:textAppearance="@style/TextAppearance.AppCompat.Display1" />
 
 			<TextView
 				android:layout_width="wrap_content"
@@ -33,7 +35,7 @@
 				android:layout_gravity="start"
 				android:labelFor="@+id/username_text"
 				android:text="@string/username"
-				android:textColor="#546E7A" />
+				android:textAppearance="@style/TextAppearance.AppCompat.Large" />
 
 			<EditText
 				android:id="@+id/username_text"
@@ -51,7 +53,7 @@
 				android:layout_gravity="start"
 				android:labelFor="@+id/password_text"
 				android:text="@string/password"
-				android:textColor="#546E7A" />
+				android:textAppearance="@style/TextAppearance.AppCompat.Large" />
 
 			<EditText
 				android:id="@+id/password_text"
@@ -87,16 +89,17 @@
     </ScrollView>
 
 	<ScrollView
-		android:layout_width="match_parent"
+		android:layout_width="0dp"
 		android:layout_height="match_parent"
-		android:orientation="vertical">
+		android:orientation="vertical"
+		android:layout_weight="1">
 
 		<androidx.fragment.app.FragmentContainerView
 			android:id="@+id/titles"
 			android:name="com.wiley.fordummies.androidsdk.tictactoe.ui.fragment.AccountFragment"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:layout_margin="8dp"
+			android:layout_margin="16dp"
 			tools:layout="@layout/fragment_account" />
 	</ScrollView>
 </LinearLayout>
